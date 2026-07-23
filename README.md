@@ -1,4 +1,4 @@
-# Nuclear Option: AAM-21_Glaive
+# Nuclear Option: AAM-21 Glaive
 Nuclear Option's first air-to-air SARH missile
 
 [Video Demonstration](https://youtu.be/LV2A84NOMGQ)
