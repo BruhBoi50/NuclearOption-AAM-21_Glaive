@@ -5,6 +5,8 @@ Nuclear Option's first air-to-air SARH missile
 
 ![ScreenshotA](Screenshots/ScreenshotA.png)
 
+![ScreenshotB](Screenshots/ScreenshotB.png)
+
 # Description
 The AAM-21 Glaive is an older air-to-air missile that features a heavy warhead, a powerful motor for high speed, large fins for stability, and a Semi-Active radar seeker that alows the missile to change target mid-flight. Launching aircraft must keep the target selected and within their radar's cone, otherwise the missile will lose its lock and miss
 
@@ -16,6 +18,3 @@ In [Releases](https://github.com/BruhBoi50/NuclearOption-AAM-21_Glaive/releases)
 
 
 This mod may have bugs. If you find any, contact me on Discord or leave an issue here
-
-I'll upload the source code soon once I clean it up
-
