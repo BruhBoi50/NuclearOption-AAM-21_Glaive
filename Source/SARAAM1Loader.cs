@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 using System.IO;
 using HarmonyLib;
@@ -11,7 +11,7 @@ using System.Collections.Generic;
 
 namespace SARAAM1_Mod
 {
-    [BepInPlugin("com.bruhboi.SARAAM1", "SARAAM1", "1.1.1")]
+    [BepInPlugin("com.bruhboi.SARAAM1", "SARAAM1", "1.1.2")]
     [BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)] //Soft dependancy
     public class Plugin: BaseUnityPlugin
     {
@@ -263,6 +263,8 @@ namespace SARAAM1_Mod
 
                 //Encyclopedia.WeaponLookup[newMount.jsonKey] = newMount;
             }
+
+            ApplyWeaponMounts();
 
         }
 
