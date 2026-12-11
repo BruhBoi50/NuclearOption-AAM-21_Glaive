@@ -55,11 +55,18 @@ namespace SARAAM1_Mod
         public static Dictionary<WeaponMount, WeaponMount> mountMap = new Dictionary<WeaponMount, WeaponMount>();
         public static Encyclopedia encyclopediaInstance;
         public static WeaponInfo SARAAM1Info;
+        static Encyclopedia successfullyInitializedEncyclopedia;
+        static AssetBundle cachedResourceBundle;
 
         [HarmonyPrefix]
         //[HarmonyPriority(Priority.VeryLow)]
         public static void PreFix(Encyclopedia __instance)
         {
+            if (ReferenceEquals(__instance, successfullyInitializedEncyclopedia))
+            {
+                ApplyWeaponMounts();
+                return;
+            }
             SARAAM1Logger.PrintMessage("Starting Patch...");
             encyclopediaInstance = __instance;
             AddWeapon();
@@ -148,6 +155,7 @@ namespace SARAAM1_Mod
             catch (Exception ex) { SARAAM1Logger.PrintError("Failed to setup weapon mounts! Error: " + ex.Message); return; }
 
             SARAAM1Logger.PrintMessage("Missile mounts set up!");
+            successfullyInitializedEncyclopedia = encyclopediaInstance;
 
         }
 
@@ -297,6 +305,7 @@ namespace SARAAM1_Mod
         
         static AssetBundle GetResourceBundle()
         {
+            if (cachedResourceBundle != null) return cachedResourceBundle;
             //Just gets the embedded AssetBundle
             AssetBundle bundle;
             var assembly = Assembly.GetExecutingAssembly();
@@ -310,7 +319,7 @@ namespace SARAAM1_Mod
                     return null;
                 }
 
-                bundle =  AssetBundle.LoadFromStream(stream);
+                bundle = cachedResourceBundle = AssetBundle.LoadFromStream(stream);
             }
 
             return bundle;
