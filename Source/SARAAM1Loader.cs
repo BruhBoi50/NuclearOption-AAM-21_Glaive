@@ -274,13 +274,13 @@ namespace SARAAM1_Mod
             foreach (WeaponManager manager in Resources.FindObjectsOfTypeAll<WeaponManager>())
             {
                 //This rules out the Compass. Can't find a better way than this
-                if (manager.hardpointSets[0].name == "Weapon Bay")
+                if (manager == null || manager.hardpointSets == null || manager.hardpointSets.Length == 0 || manager.hardpointSets[0] == null || manager.hardpointSets[0].name == "Weapon Bay")
                     continue;
 
 
                 foreach (HardpointSet set in manager.hardpointSets)
                 {
-                    if (set == null)
+                    if (set == null || set.weaponOptions == null)
                         continue;
 
                     foreach (var pair in mountMap)
